@@ -5,6 +5,7 @@
   z-index: 90;
   width: 100%;
   color: var(--color-white);
+  text-shadow: 0 1px 14px rgba(10, 9, 8, 0.5);
   transition:
     background-color 0.4s var(--ease-editorial),
     color 0.4s var(--ease-editorial),
@@ -15,12 +16,14 @@
     background: rgba(246, 242, 235, 0.94);
     backdrop-filter: blur(12px);
     color: var(--color-charcoal);
+    text-shadow: none;
     border-bottom-color: var(--color-border);
   }
 
   &--open {
     background: transparent;
     color: var(--color-ivory);
+    text-shadow: none;
     border-bottom-color: transparent;
   }
 }

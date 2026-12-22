@@ -183,6 +183,12 @@ button:focus-visible {
     color: var(--color-ivory);
   }
 
+  &--hero {
+    background-color: rgba(20, 18, 15, 0.34);
+    backdrop-filter: blur(6px);
+    text-shadow: none;
+  }
+
   &--light {
     border-color: rgba(255, 255, 255, 0.72);
     color: var(--color-white);
