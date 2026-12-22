@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:gh-pages": "ng build --configuration production --base-href /vishal-graphics-front-end/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:vishal-graphics": "node dist/vishal-graphics/server/server.mjs"
