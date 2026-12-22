@@ -1,118 +1,186 @@
+<main id="main-content">
+  <!-- 1. HERO -->
+  <section class="hero" id="home" aria-label="Vishal Graphics wedding photography showcase">
+    <img
+      class="hero__bg"
+      [src]="media.hero.src"
+      [alt]="media.hero.alt"
+      [style.object-position]="media.hero.objectPosition"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero__overlay" aria-hidden="true"></div>
 
-<main>
-
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-      <div class="hero-overlay"></div>
-  
-      <div class="hero-content">
-        <p class="eyebrow">WEDDING PHOTOGRAPHY & FILMS</p>
-  
-        <h1>
-          Your story.<br>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--light">{{ brand.subtitle }}</p>
+        <h1 class="display-heading hero__title">
+          Your story.<br />
           <em>Our frames.</em>
         </h1>
-  
-        <p class="hero-description">
-          Preserving the beautiful chaos, genuine emotions
-          and unforgettable moments of your wedding.
+        <p class="hero__description">
+          Preserving the beautiful chaos, genuine emotions and unforgettable moments of your wedding.
         </p>
-  
-        <a href="#stories" class="hero-button">
-          DISCOVER OUR STORIES <span>↗</span>
+        <div class="hero__actions">
+          <a href="#stories" class="editorial-btn editorial-btn--light">
+            Discover Our Stories <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero__bottom">
+      <span>{{ brand.locationFull }}</span>
+      <a href="#introduction" class="hero__scroll">
+        Scroll to explore <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. INTRODUCTION -->
+  <section class="intro" id="introduction" aria-labelledby="intro-heading">
+    <div class="container intro__inner" appReveal>
+      <p class="eyebrow">A Quiet Editorial Approach</p>
+      <h2 id="intro-heading" class="display-heading intro__title">
+        More than photographs.<br />
+        <em>Memories that last forever.</em>
+      </h2>
+      <div class="intro__rule" aria-hidden="true"></div>
+      <p class="intro__copy">
+        At Vishal Graphics, we craft timeless wedding imagery rooted in honesty, warmth, and cultural
+        grace. From the sacred stillness of a dawn muhurtham in Kumbakonam to the joyous laughter that
+        fills every courtyard, we preserve how your wedding truly felt — not just how it looked.
+      </p>
+      <p class="intro__tagline">{{ brand.tagline }}</p>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED STORIES -->
+  <section class="stories" id="stories" aria-labelledby="stories-heading">
+    <div class="container">
+      <div appReveal>
+        <app-section-heading
+          eyebrow="The Art of Storytelling"
+          title="Featured"
+          accent="Stories"
+          meta="01 — 04"
+          headingId="stories-heading"
+          description="Intimate wedding journals crafted across Tamil Nadu — each shaped by family heritage, honest light, and unscripted emotion."
+        />
+      </div>
+
+      <div class="stories__grid">
+        @for (story of stories; track story.id; let i = $index) {
+          <div
+            class="stories__item"
+            [class.stories__item--wide]="story.featured"
+            appReveal
+            [revealDelay]="i * 90"
+          >
+            <app-story-card
+              [story]="story"
+              [variant]="story.featured ? 'featured' : 'standard'"
+              (selectStory)="openStory($event)"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OUR PHILOSOPHY -->
+  <section class="philosophy" id="philosophy" aria-labelledby="philosophy-heading">
+    <div class="container philosophy__grid">
+      <figure class="philosophy__media" appReveal>
+        <img
+          [src]="media.philosophy.src"
+          [alt]="media.philosophy.alt"
+          [style.object-position]="media.philosophy.objectPosition"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="philosophy__content" appReveal [revealDelay]="120">
+        <p class="eyebrow">Our Philosophy</p>
+        <h2 id="philosophy-heading" class="display-heading philosophy__title">
+          Where candid soul meets <em>timeless tradition.</em>
+        </h2>
+        <p class="philosophy__copy">
+          South Indian weddings are symphonies of ritual, colour, music, and deeply held emotion. Our
+          philosophy balances quiet documentary observation with refined editorial portraiture —
+          honouring every sacred custom while anticipating the unguarded glances in between.
+        </p>
+        <p class="philosophy__copy">
+          We never interrupt a blessing for a staged smile or rush a private moment with your family.
+          Instead, we move calmly beside you, shaping natural light and honest composition into
+          heirlooms that grow richer with every passing decade.
+        </p>
+
+        <dl class="philosophy__pillars">
+          <div>
+            <dt>Candid Documentary</dt>
+            <dd>Unforced laughter, proud tears, and quiet in-between frames.</dd>
+          </div>
+          <div>
+            <dt>Traditional Reverence</dt>
+            <dd>Thoughtful documentation of every sacred ritual and family blessing.</dd>
+          </div>
+        </dl>
+
+        <a href="#services" class="editorial-link philosophy__link">
+          Explore Our Services <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
-  
-      <div class="hero-bottom">
-        <span>BASED IN CHENNAI, INDIA</span>
-        <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+  </section>
+
+  <!-- 5. PHOTOGRAPHY SERVICES -->
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="container">
+      <div appReveal>
+        <app-section-heading
+          eyebrow="What We Offer"
+          title="Photography"
+          accent="Services"
+          meta="05 OFFERINGS"
+          headingId="services-heading"
+          description="Tailored photography and filmmaking experiences designed around multi-day celebrations and intimate gatherings alike."
+        />
       </div>
-    </section>
-  
-    <!-- INTRODUCTION -->
-    <section class="intro">
-      <p class="eyebrow">A LITTLE ABOUT OUR APPROACH</p>
-  
-      <h2>
-        Not just a wedding day.<br>
-        <em>A lifetime of memories.</em>
-      </h2>
-  
-      <p>
-        We believe the most beautiful wedding photographs
-        are the moments you never planned. A tear, a smile,
-        a quiet glance and everything in between.
-      </p>
-    </section>
-  
-    <!-- WEDDING STORIES -->
-    <section class="stories" id="stories">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">THE ART OF STORYTELLING</p>
-          <h2>Selected <em>Stories</em></h2>
-        </div>
-        <span>01 — 04</span>
+
+      <app-services-list [services]="services" />
+    </div>
+  </section>
+
+  <!-- 6. PORTFOLIO PREVIEW -->
+  <section class="portfolio" id="portfolio" aria-labelledby="portfolio-heading">
+    <div class="container">
+      <div appReveal>
+        <app-section-heading
+          eyebrow="Selected Frames"
+          title="Portfolio"
+          accent="Preview"
+          meta="CURATED ARCHIVE"
+          headingId="portfolio-heading"
+          description="A quiet glimpse into the portraits, ceremonies, and heirloom details that define our visual language."
+        />
       </div>
-  
-      <div class="story-grid">
-        <article class="story-card story-large">
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=85"
-               alt="Wedding celebration">
-          <div class="story-info">
-            <span>01 / THE CELEBRATION</span>
-            <h3>The Wedding Day</h3>
-          </div>
-        </article>
-  
-        <article class="story-card">
-          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=85"
-               alt="Wedding couple">
-          <div class="story-info">
-            <span>02 / THE TWO OF US</span>
-            <h3>Two Souls, One Story</h3>
-          </div>
-        </article>
-  
-        <article class="story-card">
-          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&q=85"
-               alt="Wedding moments">
-          <div class="story-info">
-            <span>03 / THE MOMENTS</span>
-            <h3>Little Things Matter</h3>
-          </div>
-        </article>
-      </div>
-    </section>
-  
-    <!-- ABOUT -->
-    <section class="about" id="about">
-      <div class="about-image">
-        <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1000&q=85"
-             alt="Photographer with camera">
-      </div>
-  
-      <div class="about-content">
-        <p class="eyebrow">BEHIND THE LENS</p>
-        <h2>Every photograph has <em>a feeling.</em></h2>
-        <p>
-          Our approach is simple. We don't just photograph
-          weddings; we document the emotions, people and
-          stories that make each celebration unique.
-        </p>
-        <a href="#contact">GET TO KNOW US ↗</a>
-      </div>
-    </section>
-  
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <p class="eyebrow">YOUR STORY STARTS HERE</p>
-      <h2>Let's make something <em>timeless.</em></h2>
-      <p>We would love to hear about your wedding plans.</p>
-      <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-        LET'S TALK ABOUT YOUR WEDDING ↗
-      </a>
-    </section>
-  
-  </main>
-  
+
+      <app-portfolio-grid [frames]="portfolio" (selectFrame)="openPortfolio($event)" />
+    </div>
+  </section>
+
+  <!-- 7. CONTACT CTA -->
+  <app-contact-cta />
+</main>
+
+<app-lightbox
+  [story]="activeStory()"
+  [portfolioFrame]="activePortfolioFrame()"
+  [canNavigate]="activePortfolioIndex() !== null"
+  [positionLabel]="portfolioCounter()"
+  (closed)="closeLightbox()"
+  (previous)="showPreviousFrame()"
+  (next)="showNextFrame()"
+/>

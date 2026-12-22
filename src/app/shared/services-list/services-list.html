@@ -1,0 +1,12 @@
+<ol class="services__list">
+  @for (service of services; track service.index; let i = $index) {
+    <li class="service-row" appReveal [revealDelay]="i * 60">
+      <span class="service-row__index" aria-hidden="true">{{ service.index }}</span>
+      <h3 class="display-heading service-row__title">{{ service.title }}</h3>
+      <div class="service-row__details">
+        <p>{{ service.summary }}</p>
+        <span class="service-row__deliverables">{{ service.deliverables }}</span>
+      </div>
+    </li>
+  }
+</ol>

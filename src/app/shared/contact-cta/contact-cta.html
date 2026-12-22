@@ -1,0 +1,26 @@
+<section class="contact-cta" [id]="sectionId" [attr.aria-labelledby]="headingId">
+  <div class="container contact-cta__inner" appReveal>
+    <p class="eyebrow eyebrow--light">{{ eyebrow }}</p>
+    <h2 [id]="headingId" class="display-heading contact-cta__title">
+      {{ title }} <em>{{ accent }}</em>
+    </h2>
+    <p class="contact-cta__copy">{{ copy }}</p>
+    <div class="contact-cta__actions">
+      <a
+        class="editorial-btn editorial-btn--solid-light"
+        [href]="'mailto:' + brand.email + '?subject=Wedding%20Photography%20Enquiry'"
+      >
+        Book Your Date <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        class="editorial-btn editorial-btn--light"
+        [href]="whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp Enquiry <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <p class="contact-cta__note">{{ brand.locationFull }}</p>
+  </div>
+</section>

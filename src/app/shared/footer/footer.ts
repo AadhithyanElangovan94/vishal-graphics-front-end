@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { BRAND_INFO, NAV_ITEMS, SOCIAL_LINKS } from '../../data/site-data';
 
 @Component({
   imports: [],
@@ -6,4 +7,9 @@ import { Component } from '@angular/core';
   styleUrl: './footer.scss',
   templateUrl: './footer.html',
 })
-export class Footer {}
+export class Footer {
+  readonly brand = BRAND_INFO;
+  readonly navItems = NAV_ITEMS;
+  readonly socialLinks = SOCIAL_LINKS;
+  readonly currentYear = new Date().getFullYear();
+}

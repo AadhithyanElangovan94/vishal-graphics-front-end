@@ -1,0 +1,99 @@
+@if (isOpen) {
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="story ? story.couple + ' wedding story' : portfolioFrame?.caption"
+    (click)="onBackdropClick($event)"
+  >
+    <div class="lightbox__panel" [class.lightbox__panel--story]="story">
+      <button
+        type="button"
+        class="lightbox__close"
+        aria-label="Close viewer"
+        (click)="close()"
+      >
+        <span aria-hidden="true">×</span>
+        <span class="lightbox__close-label">Close</span>
+      </button>
+
+      @if (story) {
+        <div class="lightbox__story-grid">
+          <div class="lightbox__story-media">
+            <img
+              [src]="story.image.src"
+              [alt]="story.image.alt"
+              [style.object-position]="story.image.objectPosition || 'center center'"
+            />
+          </div>
+
+          <div class="lightbox__story-content">
+            <p class="eyebrow eyebrow--light">
+              {{ story.index }} · {{ story.category }}
+            </p>
+            <h3 class="display-heading lightbox__title">
+              {{ story.couple }}<br />
+              <em>{{ story.title }}</em>
+            </h3>
+            <p class="lightbox__meta">
+              {{ story.location }} · {{ story.season }}
+            </p>
+            <p class="lightbox__narrative">{{ story.narrative }}</p>
+
+            <div class="lightbox__actions">
+              <a
+                class="editorial-btn editorial-btn--solid-light"
+                [href]="whatsappUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Enquire for Your Date <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      } @else if (portfolioFrame) {
+        <figure class="lightbox__frame">
+          <div class="lightbox__frame-media">
+            <img
+              [src]="portfolioFrame.image.src"
+              [alt]="portfolioFrame.image.alt"
+              [style.object-position]="portfolioFrame.image.objectPosition || 'center center'"
+            />
+          </div>
+
+          <figcaption class="lightbox__frame-caption">
+            <div>
+              <span class="eyebrow eyebrow--light">{{ portfolioFrame.category }}</span>
+              <p class="display-heading">{{ portfolioFrame.caption }}</p>
+            </div>
+
+            @if (canNavigate) {
+              <div class="lightbox__nav">
+                <button
+                  type="button"
+                  class="lightbox__nav-btn"
+                  aria-label="Previous photograph"
+                  (click)="previous.emit()"
+                >
+                  ←
+                </button>
+                @if (positionLabel) {
+                  <span class="lightbox__counter">{{ positionLabel }}</span>
+                }
+                <button
+                  type="button"
+                  class="lightbox__nav-btn"
+                  aria-label="Next photograph"
+                  (click)="next.emit()"
+                >
+                  →
+                </button>
+              </div>
+            }
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+}

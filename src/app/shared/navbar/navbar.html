@@ -1,16 +1,68 @@
-<header class="navbar">
-    <a class="brand" href="#home">
-      VISHAL <span>GRAPHICS</span>
-      <small>WEDDING PHOTOGRAPHY</small>
+<header
+  class="navbar"
+  [class.navbar--scrolled]="isScrolled()"
+  [class.navbar--open]="menuOpen()"
+>
+  <div class="navbar__inner">
+    <a class="brand" href="#home" (click)="closeMenu()">
+      <span class="brand__name">
+        {{ brand.wordmarkPrimary }} <em>{{ brand.wordmarkSecondary }}</em>
+      </span>
+      <span class="brand__sub">WEDDING PHOTOGRAPHY</span>
     </a>
-  
-    <nav class="nav-links">
-      <a href="#home">HOME</a>
-      <a href="#stories">OUR STORIES</a>
-      <a href="#about">ABOUT</a>
-      <a href="#contact">CONTACT</a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      @for (item of navItems; track item.href) {
+        <a [href]="item.href">{{ item.label }}</a>
+      }
     </nav>
-  
-    <a class="booking-link" href="#contact">LET'S TALK ↗</a>
-  </header>
-  
+
+    <div class="navbar__actions">
+      <a class="booking-link" href="#contact">
+        Book Your Date <span aria-hidden="true">↗</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-navigation"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-navigation"
+  class="mobile-drawer"
+  [class.mobile-drawer--open]="menuOpen()"
+  [attr.aria-hidden]="!menuOpen()"
+>
+  <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+    @for (item of navItems; track item.href; let i = $index) {
+      <a [href]="item.href" (click)="closeMenu()">
+        <span class="mobile-drawer__index">0{{ i + 1 }}</span>
+        <span class="display-heading">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="mobile-drawer__footer">
+    <p class="eyebrow eyebrow--light">{{ brand.locationShort }}</p>
+    <p class="mobile-drawer__tagline">{{ brand.tagline }}</p>
+    <a
+      class="editorial-btn editorial-btn--light"
+      [href]="whatsappUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      (click)="closeMenu()"
+    >
+      WhatsApp Enquiry <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>

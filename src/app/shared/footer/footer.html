@@ -1,5 +1,63 @@
 <footer class="footer">
-    <h2>VISHAL GRAPHICS</h2>
-    <p>WEDDING PHOTOGRAPHY & FILMS</p>
-    <p>© 2026 VISHAL GRAPHICS. ALL RIGHTS RESERVED.</p>
-  </footer>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="footer__wordmark">
+          {{ brand.wordmarkPrimary }} <em>{{ brand.wordmarkSecondary }}</em>
+        </a>
+        <p class="footer__tagline">{{ brand.tagline }}</p>
+        <p class="footer__location">
+          {{ brand.locationFull }}<br />
+          <span>{{ brand.coverageNote }}</span>
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <p class="eyebrow eyebrow--light">Explore</p>
+        <nav aria-label="Footer navigation">
+          <ul>
+            @for (item of navItems; track item.href) {
+              <li>
+                <a [href]="item.href">{{ item.label }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__col">
+        <p class="eyebrow eyebrow--light">Connect</p>
+        <ul>
+          @for (social of socialLinks; track social.label) {
+            <li>
+              <a
+                [href]="social.href"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ social.label }} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <p class="eyebrow eyebrow--light">Enquiries</p>
+        <p class="footer__contact-item">
+          <a [href]="'mailto:' + brand.email">{{ brand.email }}</a>
+        </p>
+        <p class="footer__contact-item">
+          {{ brand.whatsappDisplay }}
+        </p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {{ currentYear }} {{ brand.name }}. All rights reserved.</p>
+      <a href="#home" class="footer__top-link">
+        Back to top <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>

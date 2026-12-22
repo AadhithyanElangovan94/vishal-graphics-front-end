@@ -1,0 +1,44 @@
+.contact-cta {
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+  padding-block: clamp(5rem, 10vw, 9rem);
+  text-align: center;
+}
+
+.contact-cta__inner {
+  max-width: 780px;
+}
+
+.contact-cta__title {
+  margin-top: 1.35rem;
+  font-size: clamp(2.5rem, 5.8vw, 4.75rem);
+  line-height: 1.08;
+
+  em {
+    color: var(--color-gold-light);
+  }
+}
+
+.contact-cta__copy {
+  margin: 1.65rem auto 0;
+  max-width: 52ch;
+  font-size: 0.96875rem;
+  line-height: 1.85;
+  color: var(--color-muted-light);
+}
+
+.contact-cta__actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.contact-cta__note {
+  margin-top: 2.25rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(203, 197, 186, 0.7);
+}

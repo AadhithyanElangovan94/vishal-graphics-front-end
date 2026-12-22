@@ -1,0 +1,15 @@
+<div class="section-heading" [class.section-heading--light]="light">
+  <div class="section-heading__main">
+    <p class="eyebrow" [class.eyebrow--light]="light">{{ eyebrow }}</p>
+    <h2 class="display-heading section-heading__title" [id]="headingId || null">
+      {{ title }}@if (accent) { <em>{{ accent }}</em>}
+    </h2>
+    @if (description) {
+      <p class="section-heading__description">{{ description }}</p>
+    }
+  </div>
+
+  @if (meta) {
+    <span class="section-heading__meta" aria-hidden="true">{{ meta }}</span>
+  }
+</div>

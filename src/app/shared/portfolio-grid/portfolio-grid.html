@@ -1,0 +1,25 @@
+<div class="portfolio__grid">
+  @for (frame of frames; track frame.id; let i = $index) {
+    <button
+      type="button"
+      class="portfolio__tile"
+      [class]="'portfolio__tile portfolio__tile--' + frame.layout"
+      (click)="onSelect(i)"
+      [attr.aria-label]="'Open photograph: ' + frame.caption + ' (' + frame.category + ')'"
+      appReveal
+      [revealDelay]="(i % 4) * 60"
+    >
+      <img
+        [src]="frame.image.src"
+        [alt]="frame.image.alt"
+        [style.object-position]="frame.image.objectPosition || 'center center'"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="portfolio__overlay">
+        <span class="eyebrow eyebrow--light">{{ frame.category }}</span>
+        <span class="display-heading portfolio__caption">{{ frame.caption }}</span>
+      </span>
+    </button>
+  }
+</div>

@@ -1,0 +1,46 @@
+<article
+  class="story-card"
+  [class.story-card--featured]="variant === 'featured'"
+>
+  <button
+    type="button"
+    class="story-card__media"
+    (click)="onOpen()"
+    [attr.aria-label]="'View wedding story: ' + story.couple + ' — ' + story.title"
+  >
+    <img
+      [src]="story.image.src"
+      [alt]="story.image.alt"
+      [style.object-position]="story.image.objectPosition || 'center center'"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="story-card__scrim" aria-hidden="true"></span>
+    <span class="story-card__index" aria-hidden="true">{{ story.index }}</span>
+  </button>
+
+  <div class="story-card__body">
+    <div class="story-card__meta">
+      <span>{{ story.category }}</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>{{ story.location }}</span>
+    </div>
+
+    <h3 class="display-heading story-card__title">
+      <button type="button" class="story-card__title-btn" (click)="onOpen()">
+        {{ story.couple }}
+        <em>— {{ story.title }}</em>
+      </button>
+    </h3>
+
+    <p class="story-card__excerpt">{{ story.excerpt }}</p>
+
+    <button
+      type="button"
+      class="editorial-link story-card__action"
+      (click)="onOpen()"
+    >
+      View Story <span class="arrow" aria-hidden="true">↗</span>
+    </button>
+  </div>
+</article>

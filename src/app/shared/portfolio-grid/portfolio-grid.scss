@@ -1,0 +1,124 @@
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(0.9rem, 1.8vw, 1.5rem);
+}
+
+.portfolio__tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-cream);
+  text-align: left;
+  height: 100%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-editorial);
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.05);
+  }
+
+  &:hover .portfolio__overlay,
+  &:focus-visible .portfolio__overlay {
+    opacity: 1;
+  }
+
+  /* Row 1: 5 + 7 = 12 */
+  &--tall {
+    grid-column: span 5;
+    aspect-ratio: 4 / 5;
+    max-height: 580px;
+  }
+
+  &--wide {
+    grid-column: span 7;
+    aspect-ratio: 16 / 11;
+    max-height: 580px;
+  }
+
+  /* Row 2: 4 + 4 + 4 = 12 */
+  &--square,
+  &--portrait {
+    grid-column: span 4;
+    aspect-ratio: 4 / 5;
+  }
+
+  &--square {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Row 3: 5 + 3 + 4 = 12 */
+  &:nth-child(6) {
+    grid-column: span 5;
+    aspect-ratio: 5 / 4;
+  }
+
+  &:nth-child(7) {
+    grid-column: span 3;
+    aspect-ratio: 3 / 4;
+  }
+
+  &:nth-child(8) {
+    grid-column: span 4;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.portfolio__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  background: linear-gradient(
+    to top,
+    rgba(21, 20, 18, 0.72) 0%,
+    rgba(21, 20, 18, 0.12) 48%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-editorial);
+}
+
+.portfolio__caption {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  color: var(--color-white);
+}
+
+@media (max-width: 980px) {
+  .portfolio__tile,
+  .portfolio__tile:nth-child(n) {
+    grid-column: span 6;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .portfolio__tile,
+  .portfolio__tile:nth-child(n) {
+    grid-column: span 2;
+    aspect-ratio: 4 / 5;
+  }
+
+  .portfolio__tile--wide,
+  .portfolio__tile:nth-child(6) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .portfolio__overlay {
+    opacity: 1;
+  }
+}
